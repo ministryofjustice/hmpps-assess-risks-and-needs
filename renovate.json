@@ -1,3 +1,26 @@
 {
-  "extends": ["github>ministryofjustice/arn-renovate-config"]
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>ministryofjustice/hmpps-renovate-config:jvm"],
+  "prBodyTemplate": "{{{table}}}{{{notes}}}{{{warnings}}}{{{controls}}}",
+  "prCreation": "immediate",
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Group and automerge minor and patch updates",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "all non-major dependencies",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Group and automerge all GitHub Actions updates",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions",
+      "automerge": true,
+      "platformAutomerge": false
+    }
+  ]
 }
