@@ -47,7 +47,7 @@ dependencies {
   implementation("org.postgresql:postgresql:42.7.15")
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
 
-  testImplementation("org.springframework.boot:spring-boot-starter-test:3.5.16") {
+  testImplementation("org.springframework.boot:spring-boot-starter-test:4.2.1") {
     exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     exclude(module = "mockito-core")
   }
