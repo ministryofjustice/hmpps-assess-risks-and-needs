@@ -25,6 +25,7 @@ generic-service:
     APPLICATIONINSIGHTS_CONFIGURATION_FILE: applicationinsights.json
     ONNX_PREDICTORS_ONNX_PATH: "file:/app/secrets/rsr.onnx"
     HMPPS_SQS_USE_WEB_TOKEN: "true"
+    AUDIT_ENABLED: "false"
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
   # namespace_secrets:

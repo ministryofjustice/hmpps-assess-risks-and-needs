@@ -18,6 +18,8 @@ class AuditService(
   @Value("\${spring.application.name}")
   private val serviceName: String,
   private val clock: Clock,
+  @Value("\${audit.enabled:true}")
+  private val auditEnabled: Boolean,
 ) {
   private val auditQueue by lazy {
     hmppsQueueService.findByQueueId("audit") ?: throw RuntimeException("Queue with ID 'audit' does not exist'")
@@ -39,6 +41,8 @@ class AuditService(
     )
 
     log.info("Sending audit event ${event.what} for ${event.who}")
+
+    if (!auditEnabled) return
 
     sqsClient.sendMessage {
       it.queueUrl(queueUrl)
